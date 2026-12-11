@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meherunnesa Mim | Academic Portfolio</title>
+<meta name="description" content="Academic portfolio of Meherunnesa Mim, student of Hadith Sciences and Islamic Studies at International Islamic University Chittagong.">
+<meta property="og:title" content="Meherunnesa Mim | Academic Portfolio">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14263f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f4b6c2'/%3E%3Ccircle cx='50' cy='50' r='26' fill='%23fffdf7'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== 1. TOKENS ===== */
+:root {
+  --ink: #1c1b22;
+  --deep: #14263f;
+  --indigo: #1f3a5f;
+  --shu: #d6336c;
+  --washi: #f6f1e7;
+  --paper: #fffdf7;
+  --sakura: #f4b6c2;
+  --muted: #444a55;
+  --line: #d9cfba;
+  --font-display: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, Arial, sans-serif;
+}
+
+/* ===== 2. BASE ===== */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px; line-height: 1.8;
+  color: var(--ink); background: var(--washi);
+}
+:focus-visible { outline: 3px solid var(--shu); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--shu); color: #fff; padding: 10px 16px; font-weight: 700; text-decoration: none;
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+.icon { width: 1em; height: 1em; fill: currentColor; display: inline-block; vertical-align: middle; }
+
+/* ===== 3. HERO ===== */
+header {
+  position: relative; overflow: hidden; text-align: center;
+  background: var(--deep); color: var(--paper);
+  padding: 90px 25px 80px;
+  border-bottom: 5px solid var(--shu);
+}
+header::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 0 20%, rgba(255,255,255,.13) 21% 23%, transparent 24% 36%, rgba(255,255,255,.13) 37% 39%, transparent 40% 52%, rgba(255,255,255,.13) 53% 55%, transparent 56%),
+    radial-gradient(circle at 50% 100%, transparent 0 20%, rgba(255,255,255,.13) 21% 23%, transparent 24% 36%, rgba(255,255,255,.13) 37% 39%, transparent 40% 52%, rgba(255,255,255,.13) 53% 55%, transparent 56%);
+  background-size: 70px 35px;
+  background-position: 0 0, 35px 17px;
+}
+.hero-content { position: relative; z-index: 1; }
+
+.vertical-title {
+  position: absolute; z-index: 1; left: 32px; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; white-space: nowrap; font-family: var(--font-display); font-size: 22px;
+  letter-spacing: .4em; color: var(--sakura);
+}
+.hanko {
+  position: absolute; z-index: 1; right: 36px; top: 30px;
+  width: 64px; height: 64px; display: grid; place-items: center;
+  background: var(--shu); color: var(--paper); transform: rotate(-5deg);
+  font: 700 34px var(--font-display); border: 2px solid rgba(255,255,255,.35);
+}
+.welcome { font-family: var(--font-display); font-size: 20px; color: var(--sakura); letter-spacing: .3em; margin-bottom: 8px; }
+header h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.2; letter-spacing: 2px; margin-bottom: 12px;
+}
+.divider { color: var(--sakura); font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0; }
+.divider::before, .divider::after { content: ""; width: 70px; height: 1px; background: currentColor; }
+header p { margin-left: auto; margin-right: auto; }
+.descriptor { font-size: 18px; margin-bottom: 6px; color: var(--paper); }
+.university { font-size: 15px; color: #e3e6ee; }
+.hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.btn {
+  display: inline-block; padding: 12px 28px; font-size: 15px; font-weight: 700;
+  text-decoration: none; border: 2px solid var(--paper); transition: transform .2s, background .2s, color .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--shu); color: #fff; border-color: var(--shu); }
+.btn-primary:hover { background: #d03a30; }
+.btn-outline { color: var(--paper); }
+.btn-outline:hover { background: var(--paper); color: var(--deep); }
+
+/* ===== 4. NAV ===== */
+nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.nav-inner { display: flex; justify-content: center; align-items: center; max-width: 1100px; margin: auto; }
+.nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; padding: 14px 15px; list-style: none; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink);
+  padding: 4px 2px; border-bottom: 3px solid transparent; transition: color .2s, border-color .2s;
+}
+.nav-links a:hover { color: var(--shu); }
+.nav-links a.active { color: var(--shu); border-bottom-color: var(--shu); }
+
+.menu-toggle {
+  display: none; margin-left: auto; background: none; border: 0; cursor: pointer;
+  padding: 14px 18px; color: var(--ink); font: 700 15px var(--font-body); align-items: center; gap: 10px;
+}
+.menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after {
+  display: block; width: 22px; height: 2px; background: currentColor; position: relative; transition: transform .25s;
+}
+.menu-toggle .bars::before, .menu-toggle .bars::after { content: ""; position: absolute; left: 0; }
+.menu-toggle .bars::before { top: -7px; }
+.menu-toggle .bars::after { top: 7px; }
+.menu-toggle[aria-expanded="true"] .bars { background: transparent; }
+.menu-toggle[aria-expanded="true"] .bars::before { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== 5. SECTIONS ===== */
+main { max-width: 1050px; margin: auto; padding: 55px 25px; }
+section {
+  position: relative; scroll-margin-top: 80px;
+  background: var(--paper); border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 rgba(28,27,34,.16);
+  margin-bottom: 40px; padding: 38px 38px 38px 46px;
+}
+section::before { content: ""; position: absolute; top: -2px; bottom: -2px; left: -2px; width: 8px; background: var(--shu); }
+
+h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.25;
+  color: var(--deep); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px;
+}
+h2 .jp { font-size: 20px; font-weight: 500; color: var(--shu); }
+.divider.small { justify-content: flex-start; color: var(--shu); font-size: 18px; margin: 8px 0 20px; }
+.divider.small::before { display: none; }
+.divider.small::after { width: 60px; }
+
+p { color: var(--muted); margin-bottom: 12px; max-width: 70ch; }
+
+/* About */
+.about-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 35px; align-items: center; }
+.portrait {
+  min-height: 270px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--shu);
+  background: radial-gradient(circle at 50% 50%, var(--shu) 0 34%, var(--paper) 35%);
+  color: var(--paper); font: 700 84px var(--font-display);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: none; }
+
+/* Education / entries */
+.entry { border-left: 3px solid var(--indigo); padding: 4px 0 4px 22px; margin: 22px 0; }
+.entry h3 { font-family: var(--font-display); font-size: 22px; color: var(--deep); margin-bottom: 6px; }
+.entry p { margin-bottom: 6px; }
+.entry strong { color: var(--ink); font-weight: 700; }
+
+/* Interests */
+.interest-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 10px; }
+.interest-item {
+  background: var(--washi); border: 2px solid var(--ink); padding: 16px; color: var(--ink);
+  transition: transform .2s, box-shadow .2s;
+}
+.interest-item:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--shu); }
+
+/* Skills + languages */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin-top: 6px; }
+.chip { background: var(--indigo); color: var(--paper); padding: 8px 18px; font-size: 14px; border-left: 4px solid var(--shu); }
+.lang-list { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+.lang-list li { border: 2px solid var(--ink); background: var(--washi); padding: 8px 20px; font-weight: 500; }
+
+.placeholder { font-style: italic; }
+
+/* Activities */
+.activity-item { padding: 15px 0; border-bottom: 1px dashed var(--line); }
+.activity-item:last-child { border-bottom: 0; }
+.activity-item p:first-child { color: var(--ink); }
+
+/* Contact */
+.contact-box { background: var(--washi); border: 2px solid var(--ink); padding: 22px; }
+.contact-box a { color: var(--shu); font-weight: 500; text-underline-offset: 3px; }
+.contact-box a:hover { color: var(--deep); }
+
+/* ===== 6. FOOTER ===== */
+footer { background: var(--deep); color: var(--paper); text-align: center; padding: 38px 20px; border-top: 5px solid var(--shu); }
+footer .jp-thanks { font-family: var(--font-display); font-size: 20px; color: var(--sakura); margin-bottom: 6px; }
+footer .divider { margin: 0 0 12px; }
+footer p { color: #d5d9e3; font-size: 14px; margin: 0 auto 4px; }
+
+/* ===== 7. EFFECTS ===== */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+.petal {
+  position: fixed; top: -20px; z-index: 15; pointer-events: none;
+  background: var(--sakura); opacity: .75; border-radius: 150% 0 150% 0;
+  animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translate(var(--drift), 110vh) rotate(540deg); } }
+
+/* ===== 8. RESPONSIVE ===== */
+@media (max-width: 900px) { .vertical-title { display: none; } }
+@media (max-width: 760px) {
+  header { padding: 100px 15px 60px; }
+  .hanko { right: 18px; top: 18px; width: 52px; height: 52px; font-size: 28px; }
+  .menu-toggle { display: inline-flex; }
+  .nav-inner { flex-wrap: wrap; }
+  .nav-links { display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 10px; width: 100%; }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px 22px; border-bottom: 0; border-left: 4px solid transparent; }
+  .nav-links a.active { border-left-color: var(--shu); }
+  main { padding: 30px 14px; }
+  section { padding: 28px 20px 28px 28px; box-shadow: 5px 5px 0 rgba(28,27,34,.16); }
+  .about-layout { grid-template-columns: 1fr; }
+  .portrait { max-width: 250px; margin: 0 auto; }
+  .interest-grid { grid-template-columns: 1fr; }
+  h2 { font-size: 28px; }
+}
+
+/* ===== PINK THEME OVERRIDE ===== */
+:root {
+  --shu: #f4b6c2;
+  --shu-text: #b8365e;
+}
+:focus-visible { outline-color: var(--shu-text); }
+.skip-link, .btn-primary, .hanko, .portrait { color: var(--ink); }
+.btn-primary:hover { background: #f9cdd6; }
+.nav-links a:hover, .nav-links a.active, h2 .jp, .contact-box a { color: var(--shu-text); }
+
+/* ===== PROFILE PICTURE (shows only if pfp.png exists) ===== */
+.portrait.has-photo {
+  background: none; border: 0; box-shadow: none; min-height: 0;
+  max-width: 240px; margin: 0 auto; aspect-ratio: 2 / 3;
+  filter: drop-shadow(5px 5px 0 var(--shu));
+}
+.portrait.has-photo img { display: block; object-fit: contain; border-radius: 120px 120px 14px 14px; }
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sakura" viewBox="0 0 100 100">
+    <g>
+      <ellipse cx="50" cy="26" rx="15" ry="24"/>
+      <ellipse cx="50" cy="26" rx="15" ry="24" transform="rotate(72 50 50)"/>
+      <ellipse cx="50" cy="26" rx="15" ry="24" transform="rotate(144 50 50)"/>
+      <ellipse cx="50" cy="26" rx="15" ry="24" transform="rotate(216 50 50)"/>
+      <ellipse cx="50" cy="26" rx="15" ry="24" transform="rotate(288 50 50)"/>
+    </g>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#about">Skip to content</a>
+
+<!-- HERO -->
+<header id="home">
+  <div class="vertical-title" lang="ja" aria-hidden="true">学術ポートフォリオ</div>
+  <div class="hanko" aria-hidden="true">M</div>
+
+  <div class="hero-content">
+    <p class="welcome" lang="ja">ようこそ</p>
+    <h1>Meherunnesa Mim</h1>
+    <div class="divider" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+
+    <p class="descriptor">Student of Hadith Sciences and Islamic Studies</p>
+    <p class="university">International Islamic University Chittagong</p>
+    <p class="university">Faculty of Shariah and Islamic Studies</p>
+
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="#education">View Education</a>
+      <a class="btn btn-outline" href="#contact">Contact Me</a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+      <span class="bars" aria-hidden="true"></span> Menu
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal" aria-labelledby="about-title">
+    <div class="about-layout">
+      <!-- Shows the letter M. If a file named pfp.png is placed next to this file, it shows the picture instead. -->
+      <div class="portrait" aria-label="Portrait of Meherunnesa Mim">M<img src="pfp.png" alt="Illustrated portrait of Meherunnesa Mim" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()"></div>
+      <div>
+        <h2 id="about-title">About Me <span class="jp" lang="ja">自己紹介</span></h2>
+        <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+        <p>I am a student at the International Islamic University Chittagong, under the Faculty of Shariah and Islamic Studies.</p>
+        <p>Like soft petals carried on a breeze and quiet light shifting through leaves, I grow a little each day through gentle observation, new discoveries, and a dream of visiting distant places across the world.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal" aria-labelledby="edu-title">
+    <h2 id="edu-title">Education <span class="jp" lang="ja">学歴</span></h2>
+    <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+
+    <article class="entry">
+      <h3>Undergraduate Education</h3>
+      <p><strong>University:</strong> International Islamic University Chittagong</p>
+      <p><strong>Faculty:</strong> Faculty of Shariah and Islamic Studies</p>
+      <p><strong>Department:</strong> Sciences of Hadith and Islamic Studies</p>
+      <p><strong>Degree:</strong> BA (Hons)</p>
+      <p><strong>Session:</strong> 2024</p>
+    </article>
+
+        <article class="entry">
+      <h3>Previous Education</h3>
+      <p><strong>HSC:</strong> 2023 Session, Science Background, Dhaka Board</p>
+      <p><strong>SSC:</strong> 2021 Session, Science Background, Dhaka Board</p>
+    </article>
+
+  <!-- INTERESTS -->
+  <section id="interests" class="reveal" aria-labelledby="int-title">
+    <h2 id="int-title">Academic Interests <span class="jp" lang="ja">学問的関心</span></h2>
+    <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+    <div class="interest-grid">
+      <div class="interest-item">In-Depth Arabic Studies</div>
+      <div class="interest-item">Tezhib &amp; Islamic Illumination</div>
+      <div class="interest-item">Curiosity-Driven Research</div>
+      <div class="interest-item">Wabi-Sabi &amp; Quiet Simplicity</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal" aria-labelledby="skill-title">
+    <h2 id="skill-title">Skills &amp; Competencies <span class="jp" lang="ja">スキル</span></h2>
+    <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+    <ul class="chips">
+      <li class="chip">Basic HTML &amp; CSS</li>
+      <li class="chip">Office &amp; Study Tools</li>
+      <li class="chip">Online Tutoring</li>
+      <li class="chip">Photography</li>
+    </ul>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages" class="reveal" aria-labelledby="lang-title">
+    <h2 id="lang-title">Languages <span class="jp" lang="ja">言語</span></h2>
+    <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+    <ul class="lang-list">
+      <li>Bengali</li>
+      <li>English</li>
+      <li>Arabic</li>
+      <li>Urdu</li>
+      <li>Hindi</li>
+    </ul>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="activities" class="reveal" aria-labelledby="act-title">
+    <h2 id="act-title">Academic Activities &amp; Projects <span class="jp" lang="ja">活動</span></h2>
+    <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+        <article class="activity-item">
+      <p><strong>First Place, Cultural Programme of SHIS</strong></p>
+      <p>Poem Recitation</p>
+    </article>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in Touch <span class="jp" lang="ja">連絡先</span></h2>
+    <div class="divider small" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+    <div class="contact-box">
+      <p><strong>Email:</strong> <a href="mailto:mehermeem99@gmail.com">mehermeem99@gmail.com</a></p>
+      <p><strong>University:</strong> International Islamic University Chittagong</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="jp-thanks" lang="ja">ありがとうございました</p>
+  <div class="divider" aria-hidden="true"><svg class="icon"><use href="#sakura"/></svg></div>
+  <p>© 2026 Meherunnesa Mim</p>
+  <p>Academic Portfolio | International Islamic University Chittagong</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* Mobile menu */
+const toggle = document.querySelector('.menu-toggle');
+const links = document.getElementById('nav-links');
+const closeMenu = () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', e => { if (e.target.tagName === 'A') closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+/* Scroll reveal */
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('visible'));
+}
+
+/* Active nav link */
+const navLinks = document.querySelectorAll('.nav-links a');
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+}
+
+/* Falling sakura petals (skipped for reduced-motion users) */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('span');
+    const size = 8 + Math.random() * 8;
+    p.className = 'petal';
+    p.setAttribute('aria-hidden', 'true');
+    p.style.cssText =
+      `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;` +
+      `animation-duration:${10 + Math.random() * 10}s;animation-delay:${-Math.random() * 15}s;` +
+      `--drift:${-80 + Math.random() * 160}px;`;
+    document.body.appendChild(p);
+  }
+}
+</script>
+</body>
+</html>
